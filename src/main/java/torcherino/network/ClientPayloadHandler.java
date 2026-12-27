@@ -1,10 +1,9 @@
 package torcherino.network;
 
 import com.mojang.logging.LogUtils;
-import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.network.handling.PlayPayloadContext;
 import org.slf4j.Logger;
-import torcherino.Torcherino;
+import torcherino.ClientHelper;
 import torcherino.TorcherinoImpl;
 import torcherino.api.TorcherinoAPI;
 import torcherino.block.entity.TorcherinoBlockEntity;
@@ -18,7 +17,7 @@ public class ClientPayloadHandler {
     }
 
     public static void handleOpenScreen(final OpenScreenMessage message, final PlayPayloadContext context) {
-        context.workHandler().submitAsync(() -> OpenScreenMessage.openTorcherinoScreen(message));
+        context.workHandler().submitAsync(() -> ClientHelper.openTorcherinoScreen(message));
     }
 
     public static void handleTierSync(final S2CTierSyncMessage message, PlayPayloadContext context) {
