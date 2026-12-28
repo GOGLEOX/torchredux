@@ -1,6 +1,6 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 
 contact_links:
   - name: GOGLEOX Foundry
     url: https://gogleox.github.io/gxfoundry/mods.html#torchredux
-    about: 'See how TorchRedux works before asking a question.'
+    about: 'See how TorchRedux works before you post.'
