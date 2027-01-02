@@ -75,6 +75,25 @@ Just Torcherino... where it should’ve existed in the first place.
 
 ---
 
+## Settings
+
+The settings are in `config/sci4me/Torcherino.cfg`. Restart the game or server after changing them.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `random_tick_rate` | `4` | How strongly torches speed up crops and other things that grow. 1 to 4096, higher is faster. Machines are not affected. |
+| `log_placement` | `true` on a dedicated server, `false` in single player | Logs who placed a torch and where. |
+| `blacklisted_blocks` | empty | Blocks that torches never speed up, like `"minecraft:wheat"`. Modded blocks work too. |
+| `blacklisted_blockentities` | empty | The same for block entities, like `"minecraft:mob_spawner"`. |
+| `tiers` | 3 tiers | Top speed and range for each torch tier. Removing or renaming a tier deletes its placed torches. |
+| `online_mode` | `""` | `""` runs torches all the time. `"ONLINE"` runs them only while the player who placed them is online. `"RESTART"` runs them once that player has joined since the last server start. |
+
+Torches placed while `online_mode` was `""` have no owner. If you turn it on later, they stop until you place them again.
+
+If the file has a mistake in it, the game stops at startup and the error says what is wrong. Your world is not touched.
+
+---
+
 ## The Goal
 
 TorchRedux isn’t about replacing Torcherino.

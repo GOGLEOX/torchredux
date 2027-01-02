@@ -27,6 +27,7 @@ import torcherino.block.LanterinoBlock;
 import torcherino.block.TorcherinoBlock;
 import torcherino.block.WallTorcherinoBlock;
 import torcherino.block.entity.TorcherinoBlockEntity;
+import torcherino.config.Config;
 import torcherino.particle.TorcherinoParticleTypes;
 
 import java.util.HashSet;
@@ -95,6 +96,7 @@ public final class ModContent {
         TorcherinoAPI.INSTANCE.blacklistBlock(Blocks.AIR);
         TorcherinoAPI.INSTANCE.blacklistBlock(Blocks.CAVE_AIR);
         TorcherinoAPI.INSTANCE.blacklistBlock(Blocks.VOID_AIR);
+        Config.INSTANCE.applyBlacklists();
     }
 
     public static void creativeTab(BuildCreativeModeTabContentsEvent event) {

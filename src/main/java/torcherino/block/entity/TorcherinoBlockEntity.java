@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -91,7 +90,7 @@ public class TorcherinoBlockEntity extends BlockEntity implements Nameable, Tier
             return;
         }
         if (level instanceof ServerLevel && block.isRandomlyTicking(blockState) && level.tickRateManager().runsNormally() &&
-                level.getRandom().nextInt(Mth.clamp(4096 / (speed * Config.INSTANCE.random_tick_rate), 1, 4096)) < randomTicks) {
+                level.getRandom().nextInt((int) Math.max(1L, 4096L / ((long) speed * Config.INSTANCE.random_tick_rate))) < randomTicks) {
             blockState.randomTick((ServerLevel) level, pos, level.getRandom());
         }
         if (!(block instanceof EntityBlock entityBlock)) {

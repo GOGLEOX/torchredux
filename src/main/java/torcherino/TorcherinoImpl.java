@@ -39,13 +39,13 @@ public final class TorcherinoImpl implements TorcherinoAPI {
         Optional<Block> block = BuiltInRegistries.BLOCK.getOptional(blockId);
         if (block.isPresent()) {
             if (blacklistedBlocks.contains(block.get())) {
-                LOGGER.warn("Block with id {} is already blacklisted.", block);
+                LOGGER.warn("Block with id {} is already blacklisted.", blockId);
                 return false;
             }
             blacklistedBlocks.add(block.get());
             return true;
         }
-        LOGGER.warn("Block with id {} does not exist.", block);
+        LOGGER.warn("Block with id {} does not exist.", blockId);
         return false;
     }
 
