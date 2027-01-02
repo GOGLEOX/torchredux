@@ -25,12 +25,18 @@ public final class TorcherinoScreen extends Screen {
     private final BlockPos blockPos;
     private final Tier tier;
     private final Component cached_title;
+    private final int openedXRange, openedZRange, openedYRange, openedSpeed, openedRedstoneMode;
     private int xRange, zRange, yRange, speed, redstoneMode, left, top;
 
     public TorcherinoScreen(Component title, int xRange, int zRange, int yRange, int speed, int redstoneMode, BlockPos pos, ResourceLocation tierID) {
         super(title);
         this.tier = TorcherinoAPI.INSTANCE.getTier(tierID);
         this.blockPos = pos;
+        this.openedXRange = xRange;
+        this.openedZRange = zRange;
+        this.openedYRange = yRange;
+        this.openedSpeed = speed;
+        this.openedRedstoneMode = redstoneMode;
         this.xRange = xRange;
         this.zRange = zRange;
         this.yRange = yRange;
@@ -169,9 +175,17 @@ public final class TorcherinoScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
+    private boolean hasChanges() {
+        return xRange != openedXRange || zRange != openedZRange || yRange != openedYRange
+                || speed != openedSpeed || redstoneMode != openedRedstoneMode;
+    }
+
     @Override
     public void onClose() {
-        NetworkUtils.getInstance().c2s_updateTorcherinoValues(blockPos, xRange, zRange, yRange, speed, redstoneMode);
+        // Sending unchanged values would undo what another player set while this screen was open.
+        if (hasChanges()) {
+            NetworkUtils.getInstance().c2s_updateTorcherinoValues(blockPos, xRange, zRange, yRange, speed, redstoneMode);
+        }
         super.onClose();
     }
 }
